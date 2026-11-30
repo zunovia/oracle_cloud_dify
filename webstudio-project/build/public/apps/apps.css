@@ -66,6 +66,24 @@
     --header-bg: #2A1714;
 }
 
+/* SeeRange: アイコンの若草色（文字が読めるよう濃くする） */
+.theme-seerange {
+    --brand: #1E8550;
+    --brand-dark: #15633B;
+    --brand-tint: #E6F7EE;
+    --brand-ink: #FFFFFF;
+    --header-bg: #0E1A14;
+}
+
+/* Pasha Speed: アイコンの空色（文字が読めるよう濃くする） */
+.theme-pasha-speed {
+    --brand: #1E6FD6;
+    --brand-dark: #1655A6;
+    --brand-tint: #E8F1FE;
+    --brand-ink: #FFFFFF;
+    --header-bg: #0B1220;
+}
+
 /* TABrec: アイコンの黒 × ロゴの青 */
 .theme-tabrec {
     --brand: #1E68CC;
