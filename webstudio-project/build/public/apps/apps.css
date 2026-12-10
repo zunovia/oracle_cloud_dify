@@ -66,6 +66,15 @@
     --header-bg: #2A1714;
 }
 
+/* うちカメ点検: アイコンの空色 × カメラの黒 */
+.theme-camcheck {
+    --brand: #1F6BC9;
+    --brand-dark: #154E94;
+    --brand-tint: #E8F1FD;
+    --brand-ink: #FFFFFF;
+    --header-bg: #07080C;
+}
+
 /* SeeRange: アイコンの若草色（文字が読めるよう濃くする） */
 .theme-seerange {
     --brand: #1E8550;
