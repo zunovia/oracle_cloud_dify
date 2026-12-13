@@ -1,5 +1,5 @@
 // =============================================
-// 3Dシーン: 「4M×AIコア」
+// 3Dシーン: 「4M×AIコア」（2026-12 明るい配色に変更。淡い色のブロックが組み上がって始まる）
 // Man・Machine・Material・Method の4ブロックの「すき間」に、
 // 光るAIコアがスクロール連動で挿入される。
 // 責務分離: GSAP側(effects.js)は state のみを書き換え、
@@ -22,7 +22,8 @@ export const state = {
     posY: 0,
     rim: 0.6,         // リムライト強度
     particleSwirl: 0, // 粒子の中心への吸い寄せ
-    idleScale: 1      // 自動回転の効き(1=ヒーロー)。ストーリーでは0にして構図を確定させる
+    idleScale: 1,     // 自動回転の効き(1=ヒーロー)。ストーリーでは0にして構図を確定させる
+    intro: 1          // 登場の進み具合 0=ばらばらに散った状態 → 1=田の字に組み上がる（effects.js が 0→1 に動かす）
 };
 
 const BLOCK = 1.1;
@@ -34,7 +35,7 @@ function makeLabelTexture(text) {
     c.width = 256;
     c.height = 128;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#AFCBF4';
+    ctx.fillStyle = '#16305C'; // 明るいブロックの上で読める濃紺
     ctx.font = '600 42px Inter, "Noto Sans JP", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -115,24 +116,28 @@ export function initScene(canvas) {
     pmrem.dispose();
 
     // --- 4Mブロック（田の字2x2配置・中央に十字のすき間） ---
-    // 黒曜石(火山ガラス)質感: ほぼ黒＋クリアコートの鋭い艶、誘電体なのでmetalness 0
+    // 明るい陶器・すりガラスの質感: ブロックごとに淡い色を変え、白い背景でも形が読めるよう縁を青で締める
     const root = new THREE.Group();
     const boxGeo = new THREE.BoxGeometry(BLOCK, BLOCK, BLOCK);
     const edgeGeo = new THREE.EdgesGeometry(boxGeo);
-    const boxMat = new THREE.MeshPhysicalMaterial({
-        color: 0x06060c,
+    const BLOCK_COLORS = [0xb7d6ff, 0xb5e8db, 0xffcfae, 0xd3c2f5]; // 青・緑・橙・紫の淡色
+    const boxMats = BLOCK_COLORS.map((c) => new THREE.MeshPhysicalMaterial({
+        color: c,
         metalness: 0.0,
-        roughness: 0.16,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
-        envMapIntensity: 0.65 // 黒を深く保ちつつクリアコートの鋭いハイライトだけ残す
-    });
+        roughness: 0.32,
+        clearcoat: 0.7,
+        clearcoatRoughness: 0.18,
+        envMapIntensity: 0.55
+    }));
+    // 登場のとき、各ブロックが散っている向きと傾き（毎回同じ形で始まるよう固定値）
+    const SCATTER = [[-2.6, 1.9, 2.2], [2.9, 2.3, -1.6], [-2.3, -2.4, -1.8], [2.5, -1.9, 2.4]];
+    const SPIN = [[1.1, -0.9, 0.6], [-0.8, 1.2, -0.7], [0.9, 0.8, 1.0], [-1.0, -0.7, 0.9]];
     const blocks = [];
     const labelMats = [];
     const edgeMats = [];
     LABELS.forEach((label, i) => {
-        const mesh = new THREE.Mesh(boxGeo, boxMat);
-        const edgeMat = new THREE.LineBasicMaterial({ color: 0x5599ee, transparent: true, opacity: 0.3 });
+        const mesh = new THREE.Mesh(boxGeo, boxMats[i]);
+        const edgeMat = new THREE.LineBasicMaterial({ color: 0x2f7fe0, transparent: true, opacity: 0.55 });
         edgeMats.push(edgeMat);
         mesh.add(new THREE.LineSegments(edgeGeo, edgeMat));
         const sMat = new THREE.SpriteMaterial({
@@ -154,8 +159,8 @@ export function initScene(canvas) {
     const core = new THREE.Group();
     const noiseTex = makeNoiseTexture();
     const coreMat = new THREE.MeshStandardMaterial({
-        color: 0x2a0d04,
-        emissive: 0xffa050,
+        color: 0xff7a3d,
+        emissive: 0xff8a45,
         emissiveMap: noiseTex,     // のっぺりを避ける表面の熱ムラ
         emissiveIntensity: 0,
         roughness: 0.45,
@@ -168,7 +173,7 @@ export function initScene(canvas) {
     const rimShellGeo = new THREE.SphereGeometry(0.455, 32, 24);
     const rimShellMat = new THREE.ShaderMaterial({
         transparent: true,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending, // 明るい背景では加算合成が見えないため通常合成にする
         depthWrite: false,
         uniforms: {
             uColor: { value: new THREE.Color(0xff7b40) },
@@ -197,10 +202,10 @@ export function initScene(canvas) {
 
     const glowMat = new THREE.SpriteMaterial({
         map: makeGlowTexture(),
-        color: 0xff7b40,
+        color: 0xff8a45,
         transparent: true,
         opacity: 0,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         depthWrite: false
     });
     const glow = new THREE.Sprite(glowMat);
@@ -225,20 +230,20 @@ export function initScene(canvas) {
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
-        size: 0.03,
-        color: 0x88bbff,
+        size: 0.045,
+        color: 0x4d9bff,
         transparent: true,
-        opacity: 0.45,
-        blending: THREE.AdditiveBlending,
+        opacity: 0.5,
+        blending: THREE.NormalBlending,
         depthWrite: false
     }));
     scene.add(particles);
 
     // --- ライティング（環境マップが主光源。直接光は輪郭の補助） ---
-    scene.add(new THREE.AmbientLight(0x334466, 0.4));
-    const key = new THREE.DirectionalLight(0xffffff, 0.9);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.38));
+    const key = new THREE.DirectionalLight(0xffffff, 0.95);
     key.position.set(2.5, 3, 4);
-    const rim = new THREE.DirectionalLight(0x3377dd, 0.6);
+    const rim = new THREE.DirectionalLight(0x66a8ff, 0.6);
     rim.position.set(-3, -1, -4);
     scene.add(key, rim);
 
@@ -341,8 +346,16 @@ export function initScene(canvas) {
 
         // 4Mブロック配置（すき間 = state.gap）
         const o = BLOCK / 2 + 0.07 + state.gap;
+        // 登場: 散った位置・傾きから、田の字へ組み上がる（intro 0 → 1）
+        const out = 1 - Math.min(Math.max(state.intro, 0), 1);
         blocks.forEach((b, i) => {
-            b.position.set(CORNERS[i][0] * o, CORNERS[i][1] * o, 0);
+            b.position.set(
+                CORNERS[i][0] * o + SCATTER[i][0] * out,
+                CORNERS[i][1] * o + SCATTER[i][1] * out,
+                SCATTER[i][2] * out
+            );
+            b.rotation.set(SPIN[i][0] * out, SPIN[i][1] * out, SPIN[i][2] * out);
+            b.scale.setScalar(1 - out * 0.45);
         });
         labelMats.forEach((m) => { m.opacity = state.labelO; });
 
@@ -403,7 +416,7 @@ export function initScene(canvas) {
         coreGeo.dispose();
         rimShellGeo.dispose();
         pGeo.dispose();
-        boxMat.dispose();
+        boxMats.forEach((m) => m.dispose());
         coreMat.dispose();
         rimShellMat.dispose();
         noiseTex.dispose();

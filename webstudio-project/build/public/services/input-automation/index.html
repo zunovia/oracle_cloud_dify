@@ -107,10 +107,27 @@
         これまでの実績では、<strong>この工程を1つ半自動にすると、約1人分の入力作業が空きました。</strong>
         同じ形の工程は、会社の中にいくつもあります。工程が3つあれば、効果も3つ分になる見込みです。
       </p>
-      <figure class="ia-lanes-art reveal">
-        <img src="/images/services/input-automation/lanes.webp" width="1344" height="756" alt="同じ形の工程が3本並び、それぞれで人の手が空く様子のイラスト" loading="lazy">
-        <figcaption style="margin-top:0.5rem;font-size:0.82rem;color:var(--muted)">図は、工程が3つある場合の例です。</figcaption>
-      </figure>
+      <ol class="ia-lanes reveal-group">
+        <li class="ia-lane ia-lane-a">
+          <p class="ia-lane-head"><span class="ia-lane-tag">工程 1｜経理</span>出納帳・レシート・明細 → 表に整理 → 会計ソフト</p>
+          <img src="/images/services/input-automation/lane-accounting.webp" width="1200" height="310" loading="lazy" alt="出納帳とレシートが表になり、会計ソフトに入り、人は内容の確認をしているイラスト">
+          <p class="ia-lane-foot">空いた時間で：内容の確認とチェックに集中する</p>
+        </li>
+        <li class="ia-lane ia-lane-b">
+          <p class="ia-lane-head"><span class="ia-lane-tag">工程 2｜勤怠・活動記録</span>手書きのタイムカード → 表に整理 → 集計表</p>
+          <img src="/images/services/input-automation/lane-attendance.webp" width="1200" height="214" loading="lazy" alt="手書きのタイムカードが表になり、集計の画面に入り、人は対話をしているイラスト">
+          <p class="ia-lane-foot">空いた時間で：スタッフやお客様と話す</p>
+        </li>
+        <li class="ia-lane ia-lane-c">
+          <p class="ia-lane-head"><span class="ia-lane-tag">工程 3｜受発注</span>納品書・注文書 → 表に整理 → 販売・在庫の管理ソフト</p>
+          <img src="/images/services/input-automation/lane-orders.webp" width="1200" height="218" loading="lazy" alt="納品書と注文書が表になり、管理ソフトに入り、人は改善の計画を立てているイラスト">
+          <p class="ia-lane-foot">空いた時間で：改善や計画を考える</p>
+        </li>
+      </ol>
+      <p style="color:var(--muted);font-size:0.86rem;margin-top:0.8rem">
+        扱う紙と入力する先は違っても、流れは同じです（紙 → エクセル → 専用ソフト → 人が確認）。
+        工程 1・2 は当法人の実績、工程 3 は同じ形で進められる想定の例です。
+      </p>
       <div class="lanes-box reveal" id="lanesBox">
         <div class="lanes-pick" role="group" aria-label="半自動にする工程の数">
           <span class="lanes-pick-label">工程の数</span>
@@ -121,11 +138,12 @@
           <button type="button" class="lanes-btn" data-n="5" aria-pressed="false">5</button>
         </div>
         <ul class="lanes" id="lanesList">
-          <li class="lane"><span class="lane-flow">紙 → エクセル → 専用ソフト</span><span class="lane-gain">約1人分</span></li>
-          <li class="lane"><span class="lane-flow">紙 → エクセル → 専用ソフト</span><span class="lane-gain">約1人分</span></li>
-          <li class="lane"><span class="lane-flow">紙 → エクセル → 専用ソフト</span><span class="lane-gain">約1人分</span></li>
+          <li class="lane lane-c1"><span class="lane-flow"><b>経理</b>出納帳・明細 → 会計ソフト</span><span class="lane-gain">約1人分</span></li>
+          <li class="lane lane-c2"><span class="lane-flow"><b>勤怠・活動記録</b>タイムカード → 集計表</span><span class="lane-gain">約1人分</span></li>
+          <li class="lane lane-c3"><span class="lane-flow"><b>受発注</b>伝票 → 販売・在庫の管理ソフト</span><span class="lane-gain">約1人分</span></li>
         </ul>
         <p class="lanes-total" aria-live="polite">合わせて <strong id="lanesTotal">約3人分</strong> の入力作業が空く目安</p>
+        <p style="color:var(--muted);font-size:0.82rem;margin-top:0.5rem">工程 1・2 は当法人の実績、工程 3 以降は同じ形で進められる場合の想定です（対象の資料は、下の表で実績の有無をご確認ください）。</p>
       </div>
       <p style="color:var(--muted);font-size:0.88rem">
         当法人の実績にもとづく目安です。工程の大きさ（枚数・件数・頻度）や資料の状態によって変わります。
@@ -376,14 +394,33 @@
   var total = document.getElementById('lanesTotal');
   var btns = document.querySelectorAll('#lanesBox .lanes-btn');
   if (!list || !total || !btns.length) return;
-  var row = list.querySelector('.lane');
+  // 工程ごとに名前と色を変える（扱うものは違うが、流れは同じ）
+  var KINDS = [
+    ['経理', '出納帳・明細 → 会計ソフト'],
+    ['勤怠・活動記録', 'タイムカード → 集計表'],
+    ['受発注', '伝票 → 販売・在庫の管理ソフト'],
+    ['検査記録・点検表', '記録用紙 → 管理表'],
+    ['日報・報告書', '手書きの日報 → 報告書']
+  ];
+  function make(i) {
+    var li = document.createElement('li');
+    li.className = 'lane lane-c' + (i + 1) + ' lane-new';
+    var flow = document.createElement('span');
+    flow.className = 'lane-flow';
+    var b = document.createElement('b');
+    b.textContent = KINDS[i][0];
+    flow.appendChild(b);
+    flow.appendChild(document.createTextNode(KINDS[i][1]));
+    var gain = document.createElement('span');
+    gain.className = 'lane-gain';
+    gain.textContent = '約1人分';
+    li.appendChild(flow);
+    li.appendChild(gain);
+    return li;
+  }
   function set(n) {
     while (list.children.length > n) list.removeChild(list.lastElementChild);
-    while (list.children.length < n) {
-      var li = row.cloneNode(true);
-      li.classList.add('lane-new');
-      list.appendChild(li);
-    }
+    while (list.children.length < n) list.appendChild(make(list.children.length));
     total.textContent = '約' + n + '人分';
     total.classList.remove('pop');
     void total.offsetWidth; // 同じクラスを付け直して、もう一度動かす

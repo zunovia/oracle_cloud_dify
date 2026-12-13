@@ -19,7 +19,7 @@ async function boot() {
     const fallbackState = {
         gap: 0.05, coreT: 0, coreGlow: 0, labelO: 0, rotY: -0.35, rotX: 0.1,
         camZ: 6, camOff: 0, posX: 1.25, posY: 0, rim: 0.6, particleSwirl: 0,
-        idleScale: 1
+        idleScale: 1, intro: 1
     };
     const canvas = document.getElementById('bg3d');
     let scene = null;
@@ -37,6 +37,10 @@ async function boot() {
     } else {
         scene.start();
         setupDragHint();
+        // 登場: ばらばらのブロックが田の字に組み上がる（読み込み直後に 1 回）
+        if ('intro' in state) {
+            window.gsap.fromTo(state, { intro: 0 }, { intro: 1, duration: 2.2, ease: 'expo.out', delay: 0.25 });
+        }
     }
 
     setupHeroAndStory(scene, state, canvas);

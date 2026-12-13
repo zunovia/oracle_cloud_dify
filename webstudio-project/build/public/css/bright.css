@@ -1,0 +1,115 @@
+/* ===========================================
+   明るい配色（2026-12-13）
+   トップページの冒頭（ヒーロー・ストーリー・上のメニュー）を、濃紺から白と空色に変える。
+   style.css / effects.css の上書きはここに集める。この 1 行の読み込みを外せば元に戻る。
+   3D の質感は js/scene.js、登場の動きは js/effects.js。
+   =========================================== */
+
+/* --- ヒーロー --- */
+.hero { color: #1A2233; }
+
+.hero-bg {
+    background: linear-gradient(165deg, #FFFFFF 0%, #F2F8FF 45%, #E6F1FF 100%);
+}
+
+/* ゆっくり流れる光のにじみ（明るい冒頭の動き） */
+.hero-bg::before {
+    inset: -20%;
+    background:
+        radial-gradient(ellipse 38% 34% at 20% 30%, rgba(0, 132, 255, 0.20) 0%, transparent 70%),
+        radial-gradient(ellipse 34% 30% at 82% 22%, rgba(255, 140, 66, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 36% at 70% 82%, rgba(46, 196, 182, 0.16) 0%, transparent 70%);
+    animation: brightDrift 18s ease-in-out infinite alternate;
+}
+
+.hero-bg::after {
+    background:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(0, 102, 204, 0.045) 60px, rgba(0, 102, 204, 0.045) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(0, 102, 204, 0.045) 60px, rgba(0, 102, 204, 0.045) 61px);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+}
+
+@keyframes brightDrift {
+    0% { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
+    50% { transform: translate3d(3%, 2%, 0) rotate(4deg) scale(1.06); }
+    100% { transform: translate3d(-2%, 3%, 0) rotate(-3deg) scale(1.02); }
+}
+
+.hero-subtitle {
+    background: rgba(0, 102, 204, 0.09);
+    color: #0058B3;
+    font-weight: 700;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.hero-accent {
+    background: linear-gradient(135deg, #E25A00, #D63D0C);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-tagline { color: #46505F; font-weight: 400; opacity: 1; }
+
+.hero-cta-primary {
+    background: linear-gradient(135deg, #0A74E6, #0058B3);
+    color: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(0, 102, 204, 0.28);
+}
+.hero-cta-primary:hover { box-shadow: 0 12px 32px rgba(0, 102, 204, 0.36); }
+
+.hero-cta-secondary {
+    border-color: rgba(0, 102, 204, 0.45);
+    color: #0058B3;
+    background: rgba(255, 255, 255, 0.6);
+}
+.hero-cta-secondary:hover { background: #FFFFFF; border-color: #0066CC; }
+
+/* 実演パネルは「画面」として濃い色のまま残し、明るい背景の上で浮かせる。
+   .hero の文字色を濃くしたので、パネル内が継承していた白をここで戻す */
+.hero-demo {
+    color: #FFFFFF;
+    background: #101B33;
+    border-color: rgba(16, 27, 51, 0.9);
+    box-shadow: 0 30px 70px rgba(20, 60, 120, 0.22), 0 4px 14px rgba(20, 60, 120, 0.12);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.drag-hint { border-color: rgba(0, 102, 204, 0.3); color: #4A5568; background: rgba(255, 255, 255, 0.7); }
+
+/* --- 上のメニュー（スクロール前）: 明るい背景の上で読める色にする --- */
+.navbar:not(.scrolled) .logo { color: #0058B3; }
+.navbar:not(.scrolled) .nav-links a { color: #2B3445; }
+.navbar:not(.scrolled) .nav-links a:hover { color: #0066CC; }
+.navbar:not(.scrolled) .hamburger span { background: #1A2233; }
+/* メニューを開いたとき（濃い色の全面メニューの上）は白に戻す */
+.navbar:not(.scrolled) .hamburger.active span { background: #FFFFFF; }
+
+.scroll-indicator span { background: linear-gradient(to bottom, rgba(0, 102, 204, 0.55), transparent); }
+
+/* --- ストーリー（スクロール連動） --- */
+.story {
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(0, 132, 255, 0.16) 0%, transparent 58%),
+        radial-gradient(ellipse at 15% 85%, rgba(255, 140, 66, 0.12) 0%, transparent 50%),
+        linear-gradient(180deg, #E6F1FF 0%, #F4F9FF 50%, #FFFFFF 100%);
+}
+
+.story-copy { color: #1A2233; }
+.story-line { text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9); }
+.story-line-accent em {
+    background: linear-gradient(135deg, #E25A00, #D63D0C);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.stat-value { color: #0F1B33; }
+.stat-caption { color: #4A5568; }
+.stat-bar { background: rgba(15, 27, 51, 0.1); }
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg::before { animation: none; }
+}
