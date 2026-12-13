@@ -16,8 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/apps/apps.css">
+<meta property="og:image" content="https://surc.online/images/services/input-automation/flow.webp">
+<script>
+// 'js' は「現す動き」の合図。末尾の script が最後まで動いた印（data-ia）が 4 秒たっても無ければ、隠れたままにならないよう外す。
+(function (d) {
+  d.classList.add('js');
+  setTimeout(function () { if (!d.hasAttribute('data-ia')) d.classList.remove('js'); }, 4000);
+})(document.documentElement);
+</script>
 </head>
-<body class="theme-keiri">
+<body class="theme-input">
 
 <nav class="topbar" aria-label="パンくず">
   <div class="wrap">
@@ -30,8 +38,9 @@
   </div>
 </nav>
 
-<header class="page-head">
-  <div class="wrap">
+<header class="page-head ia-hero">
+  <div class="wrap ia-hero-grid">
+   <div class="ia-hero-text">
     <span class="eyebrow">Input Automation ／ 伴走支援</span>
     <h1>紙から専用ソフトまで、<br>入力を半自動にする。</h1>
     <p class="lede">
@@ -49,36 +58,34 @@
       <a href="/contact/?about=%E5%85%A5%E5%8A%9B%E5%B7%A5%E7%A8%8B%E3%81%AE%E5%8D%8A%E8%87%AA%E5%8B%95%E5%8C%96%E6%94%AF%E6%8F%B4" class="btn btn-primary">導入を相談する</a>
       <a href="#video" class="btn btn-ghost">実例を動画で見る</a>
     </div>
+   </div>
+   <figure class="ia-hero-art">
+     <img src="/images/services/input-automation/flow.webp" width="1344" height="756" alt="手書きの紙から、表、専用ソフトへと流れていく様子のイラスト" fetchpriority="high">
+   </figure>
   </div>
 </header>
 
 <main>
 
   <!-- 工程の図。文字は HTML で持つ（画像に文字を入れない）。狭い画面では縦に並ぶ。 -->
-  <section class="section">
+  <section class="section reveal-sec">
     <div class="wrap">
       <h2>半自動にする工程</h2>
-      <ol class="flow3">
+      <ol class="flow3 reveal-group">
         <li class="flow-step">
-          <span class="flow-ico" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6h17l7 7v27a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M30 6v7h7"/><path d="M17 21c3-2 5 2 8 0s4-1 6 0M17 28c3-2 5 2 8 0s4-1 6 0M17 35c2-1 4 1 6 0"/></svg>
-          </span>
+          <img class="flow-img" src="/images/services/input-automation/step-paper.webp" width="640" height="640" alt="手書きの紙と出納帳のイラスト" loading="lazy">
           <span class="flow-name">紙</span>
           <span class="flow-desc">手書きの記録・伝票・出納帳、銀行やカードの明細</span>
         </li>
         <li class="flow-arrow"><span>AIが読み取る</span></li>
         <li class="flow-step">
-          <span class="flow-ico" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="34" height="30" rx="3"/><path d="M7 18h34M7 25h34M7 32h34M18 9v30M30 9v30"/></svg>
-          </span>
+          <img class="flow-img" src="/images/services/input-automation/step-sheet.webp" width="640" height="640" alt="表計算の表のイラスト" loading="lazy">
           <span class="flow-name">エクセル</span>
           <span class="flow-desc">表に整え、集計し、過去のやり方に合わせて分類する</span>
         </li>
         <li class="flow-arrow"><span>AIが変換・検算する</span></li>
         <li class="flow-step">
-          <span class="flow-ico" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="3"/><path d="M18 40h12M24 32v8"/><path d="M12 15h14M12 21h9M30 19l3 3 5-6"/></svg>
-          </span>
+          <img class="flow-img" src="/images/services/input-automation/step-soft.webp" width="640" height="640" alt="専用ソフトの画面のイラスト" loading="lazy">
           <span class="flow-name">専用ソフト</span>
           <span class="flow-desc">会計などのソフトに、取込ファイルで入れる</span>
         </li>
@@ -93,14 +100,18 @@
   </section>
 
   <!-- 効果。工程の数を選ぶと行が増える。JS が動かなくても 3 工程の状態で読める。 -->
-  <section class="section">
+  <section class="section reveal-sec">
     <div class="wrap">
       <h2>1つの工程で、約1人分。工程の数だけ積み上がる</h2>
       <p style="color:var(--muted);font-size:0.94rem">
         これまでの実績では、<strong>この工程を1つ半自動にすると、約1人分の入力作業が空きました。</strong>
         同じ形の工程は、会社の中にいくつもあります。工程が3つあれば、効果も3つ分になる見込みです。
       </p>
-      <div class="lanes-box" id="lanesBox">
+      <figure class="ia-lanes-art reveal">
+        <img src="/images/services/input-automation/lanes.webp" width="1344" height="756" alt="同じ形の工程が3本並び、それぞれで人の手が空く様子のイラスト" loading="lazy">
+        <figcaption style="margin-top:0.5rem;font-size:0.82rem;color:var(--muted)">図は、工程が3つある場合の例です。</figcaption>
+      </figure>
+      <div class="lanes-box reveal" id="lanesBox">
         <div class="lanes-pick" role="group" aria-label="半自動にする工程の数">
           <span class="lanes-pick-label">工程の数</span>
           <button type="button" class="lanes-btn" data-n="1" aria-pressed="false">1</button>
@@ -124,7 +135,7 @@
   </section>
 
   <!-- 実例の動画。クリックされるまで iframe を作らないファサード方式（apps.js）。 -->
-  <section class="section" id="video">
+  <section class="section reveal-sec" id="video">
     <div class="wrap">
       <h2>実例を動画で見る</h2>
       <div class="video-wide">
@@ -167,7 +178,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal-sec">
     <div class="wrap">
       <h2>こんな工程が対象です</h2>
       <div class="table-scroll">
@@ -191,7 +202,7 @@
     </div>
   </section>
 
-  <section class="section" id="flow">
+  <section class="section reveal-sec" id="flow">
     <div class="wrap">
       <h2>AIに任せる5つの作業</h2>
       <ul class="feature-list">
@@ -204,7 +215,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal-sec">
     <div class="wrap">
       <h2>なぜ「伴走」なのか</h2>
       <p style="color:var(--muted);font-size:0.94rem">
@@ -236,7 +247,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal-sec">
     <div class="wrap">
       <h2>まず、自分たちでやっています</h2>
       <p style="color:var(--muted);font-size:0.94rem">
@@ -257,7 +268,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal-sec">
     <div class="wrap">
       <h2>対応する専用ソフト</h2>
       <div class="table-scroll">
@@ -287,7 +298,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal-sec">
     <div class="wrap">
       <h2>料金</h2>
       <div class="card">
@@ -310,7 +321,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal-sec">
     <div class="wrap">
       <h2>お受けする前にご確認ください</h2>
       <ul class="feature-list">
@@ -322,7 +333,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal-sec">
     <div class="wrap">
       <h2>情報</h2>
       <div class="card">
@@ -368,11 +379,36 @@
   var row = list.querySelector('.lane');
   function set(n) {
     while (list.children.length > n) list.removeChild(list.lastElementChild);
-    while (list.children.length < n) list.appendChild(row.cloneNode(true));
+    while (list.children.length < n) {
+      var li = row.cloneNode(true);
+      li.classList.add('lane-new');
+      list.appendChild(li);
+    }
     total.textContent = '約' + n + '人分';
+    total.classList.remove('pop');
+    void total.offsetWidth; // 同じクラスを付け直して、もう一度動かす
+    total.classList.add('pop');
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n)); });
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { set(Number(b.dataset.n)); }); });
+})();
+</script>
+<script>
+// 画面に入ったら現す。対応していないブラウザでは最初から見せる。
+(function () {
+  var els = document.querySelectorAll('.reveal-sec, .reveal, .reveal-group');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('is-in'); });
+    document.documentElement.setAttribute('data-ia', '1');
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+  document.documentElement.setAttribute('data-ia', '1');
 })();
 </script>
 </body>

@@ -1002,6 +1002,105 @@ th { background: var(--brand-tint); color: var(--brand-dark); font-weight: 700; 
     line-height: 1.6;
 }
 
+/* --- 入力工程の半自動化支援（/services/input-automation/）: 明るい配色と動き ---
+   絵（Nano Banana 3 で生成）の青と橙に合わせる。上の帯も白にして、ページ全体を明るくする。 */
+.theme-input {
+    --brand: #0066CC;
+    --brand-dark: #004D99;
+    --brand-tint: #E8F2FF;
+    --brand-ink: #FFFFFF;
+    --header-bg: #FFFFFF;
+    --bg: #F7FAFF;
+}
+.theme-input .topbar { color: var(--ink); border-bottom: 1px solid var(--border); }
+.theme-input .topbar a { color: var(--muted); }
+.theme-input .topbar a:hover { color: var(--brand); }
+.theme-input .topbar-brand { color: var(--ink) !important; }
+.theme-input .crumbs li::after { color: var(--border); }
+.theme-input .crumbs [aria-current] { color: var(--ink); }
+
+.ia-hero {
+    background:
+        radial-gradient(ellipse 60% 80% at 85% 20%, rgba(0, 102, 204, 0.10), transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 100%, rgba(255, 107, 53, 0.07), transparent 70%),
+        #FFFFFF;
+    overflow: hidden;
+}
+.ia-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 2.4rem;
+    align-items: center;
+}
+.ia-hero-art { margin: 0; }
+.ia-hero-art img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
+    background: #FFFFFF;
+    animation: iaFloat 7s ease-in-out infinite;
+}
+.js .ia-hero-text > * { opacity: 0; animation: iaRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.js .ia-hero-text > *:nth-child(2) { animation-delay: 0.08s; }
+.js .ia-hero-text > *:nth-child(3) { animation-delay: 0.18s; }
+.js .ia-hero-text > *:nth-child(4) { animation-delay: 0.28s; }
+.js .ia-hero-text > *:nth-child(5) { animation-delay: 0.38s; }
+.js .ia-hero-art { opacity: 0; animation: iaRise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s forwards; }
+@keyframes iaRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes iaFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (max-width: 900px) {
+    .ia-hero-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+}
+
+/* 画面に入ったら現す（JS が無ければ最初から見える） */
+.js .reveal-sec, .js .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal-sec.is-in, .js .reveal.is-in { opacity: 1; transform: none; }
+.js .reveal-group > * {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal-group.is-in > * { opacity: 1; transform: none; }
+.js .reveal-group.is-in > *:nth-child(2) { transition-delay: 0.15s; }
+.js .reveal-group.is-in > *:nth-child(3) { transition-delay: 0.30s; }
+.js .reveal-group.is-in > *:nth-child(4) { transition-delay: 0.45s; }
+.js .reveal-group.is-in > *:nth-child(5) { transition-delay: 0.60s; }
+.js .reveal-group.is-in > *:nth-child(6) { transition-delay: 0.75s; }
+
+.flow-img { width: 100%; max-width: 190px; margin: 0 auto 0.3rem; border-radius: var(--radius-sm); }
+.theme-input .flow-step { transition: opacity 0.6s ease, transform 0.35s ease, box-shadow 0.25s ease; }
+.theme-input .flow-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.theme-input .flow-arrow span::after { animation: iaNudge 1.6s ease-in-out infinite; }
+.theme-input .flow-arrow-human span { background: #C2410C; animation: iaPulse 2.6s ease-in-out infinite; }
+@keyframes iaNudge { 0%, 100% { transform: translateX(-3px); opacity: 0.55; } 50% { transform: translateX(4px); opacity: 1; } }
+@keyframes iaPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.35); } 50% { box-shadow: 0 0 0 9px rgba(255, 107, 53, 0); } }
+@media (max-width: 780px) {
+    .flow-img { max-width: 150px; }
+    @keyframes iaNudge { 0%, 100% { transform: translateY(-3px); opacity: 0.55; } 50% { transform: translateY(3px); opacity: 1; } }
+}
+
+.ia-lanes-art { margin: 1.2rem 0 0; }
+.ia-lanes-art img { width: 100%; max-width: 760px; border-radius: var(--radius); background: #FFFFFF; box-shadow: var(--shadow); }
+.lane-new { animation: iaLaneIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes iaLaneIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+.lanes-total strong { display: inline-block; }
+.lanes-total strong.pop { animation: iaPop 0.4s ease; }
+@keyframes iaPop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
+.lanes-btn { transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease; }
+.lanes-btn:hover { transform: translateY(-2px); }
+/* 動きを減らす設定の人には、最初から見せる（下の共通の指定が animation を止めるため） */
+@media (prefers-reduced-motion: reduce) {
+    .js .ia-hero-text > *, .js .ia-hero-art, .js .reveal-sec, .js .reveal, .js .reveal-group > * { opacity: 1; transform: none; }
+}
+/* 印刷では、まだ画面に入っていない部分も含めて全部見せる */
+@media print {
+    .js .ia-hero-text > *, .js .ia-hero-art, .js .reveal-sec, .js .reveal, .js .reveal-group > * { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+
 /* --- 工程の図（紙 → エクセル → 専用ソフト）。狭い画面では縦に並べる --- */
 .flow3 {
     list-style: none;
