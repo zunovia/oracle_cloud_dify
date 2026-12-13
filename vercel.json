@@ -14,6 +14,11 @@
       "permanent": true
     },
     {
+      "source": "/services/keiri-dx/",
+      "destination": "/services/input-automation/",
+      "permanent": true
+    },
+    {
       "source": "/services/keiri-dx/:path*",
       "destination": "/services/input-automation/",
       "permanent": true
